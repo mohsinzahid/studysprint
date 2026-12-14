@@ -8,3 +8,6 @@ node_modules
 # local AI tool state
 .claude-flow/
 .swarm/
+.gstack/
+next-env.d.ts
+*.tsbuildinfo
