@@ -27,11 +27,9 @@ export function StudySession({ cards }: { cards: StudyCard[] }) {
 
   if (index >= cards.length) {
     return (
-      <div className="flex flex-col items-center gap-4 py-10 text-center">
-        <p className="text-2xl font-semibold">Done: {correctCount} of {cards.length} correct</p>
-        <button onClick={studyAgain} disabled={pending} className="rounded bg-black px-4 py-2 text-white">
-          Study again
-        </button>
+      <div className="index-card flex aspect-[5/3] flex-col items-center justify-center gap-6 p-6 text-center">
+        <p className="text-3xl font-extrabold">Done: {correctCount} of {cards.length} correct</p>
+        <button onClick={studyAgain} disabled={pending} className="btn-primary">Study again</button>
       </div>
     );
   }
@@ -49,24 +47,46 @@ export function StudySession({ cards }: { cards: StudyCard[] }) {
     });
   }
 
+  const face = "flip-face index-card absolute inset-0 flex flex-col p-5 sm:p-8";
+
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-sm text-gray-500">Card {index + 1} of {cards.length}</p>
-      <div className="flex min-h-48 flex-col items-center justify-center gap-4 rounded border p-6 text-center">
-        <p className="text-xl font-medium">{card.front}</p>
-        {revealed && <p className="text-xl text-gray-700">{card.back}</p>}
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center gap-3 text-sm font-bold text-muted">
+        <span>Card {index + 1} of {cards.length}</span>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-rule" aria-hidden>
+          <div className="h-full bg-accent transition-[width]" style={{ width: `${(index / cards.length) * 100}%` }} />
+        </div>
       </div>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+
+      <div className="flip">
+        <div className="flip-inner aspect-[5/3] min-h-56 w-full" data-flipped={revealed}>
+          <section className={face} aria-hidden={revealed}>
+            <p className="text-sm font-bold text-muted">Question</p>
+            <p className="m-auto text-center text-2xl leading-snug font-bold break-words sm:text-3xl">{card.front}</p>
+          </section>
+          <section className={`${face} flip-back`} aria-hidden={!revealed}>
+            <p className="truncate text-sm font-bold text-muted">{card.front}</p>
+            <p className="m-auto text-center text-2xl leading-snug font-bold break-words text-accent sm:text-3xl">
+              {card.back}
+            </p>
+          </section>
+        </div>
+      </div>
+
+      {error && <p role="alert" className="text-sm font-bold text-danger">{error}</p>}
+
       {!revealed ? (
-        <button onClick={() => setRevealed(true)} className="rounded bg-black px-4 py-2 text-white">
+        <button onClick={() => setRevealed(true)} className="btn-primary min-h-14 text-lg">
           Show answer
         </button>
       ) : (
         <div className="grid grid-cols-2 gap-3">
-          <button disabled={pending} onClick={() => answer(false)}
-            className="rounded border px-4 py-2 disabled:opacity-50">Missed it</button>
-          <button disabled={pending} onClick={() => answer(true)}
-            className="rounded bg-black px-4 py-2 text-white disabled:opacity-50">Got it</button>
+          <button disabled={pending} onClick={() => answer(false)} className="btn-outline min-h-14 text-lg">
+            Missed it
+          </button>
+          <button disabled={pending} onClick={() => answer(true)} className="btn-primary min-h-14 text-lg">
+            Got it
+          </button>
         </div>
       )}
     </div>

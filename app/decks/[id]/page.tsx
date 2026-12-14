@@ -14,25 +14,26 @@ async function DeckDetail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">{deck.name}</h1>
-        <Link href={`/decks/${deck.id}/study`} className="rounded bg-black px-4 py-2 text-white">
-          Study
-        </Link>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-extrabold tracking-tight break-words">{deck.name}</h1>
+        <Link href={`/decks/${deck.id}/study`} className="btn-primary">Study</Link>
       </div>
       <AddCardForm deckId={deck.id} />
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">Cards ({deck.cards.length})</h2>
-        {deck.cards.length === 0 && <p className="text-gray-500">No cards yet. Add your first one above.</p>}
+        <h2 className="text-xl font-bold">Cards ({deck.cards.length})</h2>
+        {deck.cards.length === 0 && <p className="text-muted">No cards yet. Add your first one above.</p>}
         <ul className="flex flex-col gap-2">
           {deck.cards.map((card) => (
-            <li key={card.id} className="flex items-start justify-between gap-4 rounded border px-4 py-3">
-              <div>
-                <p className="font-medium">{card.front}</p>
-                <p className="text-gray-600">{card.back}</p>
+            <li key={card.id}
+              className="flex items-start justify-between gap-4 rounded-md bg-card px-4 py-3 shadow-sm">
+              <div className="min-w-0">
+                <p className="font-bold break-words">{card.front}</p>
+                <p className="text-muted break-words">{card.back}</p>
               </div>
               <form action={deleteCardAction.bind(null, deck.id, card.id)}>
-                <button className="text-sm text-red-600 hover:underline">Delete</button>
+                <button className="min-h-11 px-2 text-sm font-bold text-danger hover:underline focus-visible:outline-2 focus-visible:outline-danger">
+                  Delete
+                </button>
               </form>
             </li>
           ))}
@@ -44,9 +45,9 @@ async function DeckDetail({ params }: { params: Promise<{ id: string }> }) {
 
 export default function DeckPage({ params }: PageProps<"/decks/[id]">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-8 p-6">
-      <Link href="/" className="text-sm text-gray-600 hover:underline">← All decks</Link>
-      <Suspense fallback={<p className="text-gray-500">Loading deck…</p>}>
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-8 px-5 py-8">
+      <Link href="/" className="self-start text-sm font-bold text-accent hover:underline">← All decks</Link>
+      <Suspense fallback={<p className="text-muted">Loading deck…</p>}>
         <DeckDetail params={params} />
       </Suspense>
     </main>
