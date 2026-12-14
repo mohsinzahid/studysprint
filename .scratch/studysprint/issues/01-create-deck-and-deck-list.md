@@ -4,14 +4,14 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `npm run dev`, `npm test`, `npm run lint` and `npm run build` all work
-- [ ] `decks` and `cards` tables exist in Supabase exactly as in the spec schema (`cards` included, so later tickets need no schema change)
-- [ ] Deck service tests are written first and pass, using the in-memory storage
-- [ ] A1: creating a deck with an empty (or only-spaces) name returns "Deck name is required." and saves nothing
-- [ ] A2: an 81-character name returns "Deck name must be 80 characters or fewer."
-- [ ] A3: an 80-character name is saved
-- [ ] Home page shows the new-deck form and the list of all decks; errors appear next to the form
-- [ ] No client component imports the Supabase adapter or reads the secret key
-- [ ] `.env*` files are git-ignored; an `.env.example` lists variable names only
+- [x] `npm run dev`, `npm test`, `npm run lint` and `npm run build` all work
+- [x] `decks` and `cards` tables exist in Supabase exactly as in the spec schema (`cards` included, so later tickets need no schema change)
+- [x] Deck service tests are written first and pass, using the in-memory storage
+- [x] A1: creating a deck with an empty (or only-spaces) name returns "Deck name is required." and saves nothing
+- [x] A2: an 81-character name returns "Deck name must be 80 characters or fewer."
+- [x] A3: an 80-character name is saved
+- [x] Home page shows the new-deck form and the list of all decks; errors appear next to the form
+- [x] No client component imports the Supabase adapter or reads the secret key
+- [x] `.env*` files are git-ignored; an `.env.example` lists variable names only
