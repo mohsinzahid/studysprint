@@ -14,7 +14,12 @@ async function DeckDetail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">{deck.name}</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold">{deck.name}</h1>
+        <Link href={`/decks/${deck.id}/study`} className="rounded bg-black px-4 py-2 text-white">
+          Study
+        </Link>
+      </div>
       <AddCardForm deckId={deck.id} />
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold">Cards ({deck.cards.length})</h2>

@@ -29,3 +29,8 @@ export async function deleteCardAction(deckId: string, cardId: string): Promise<
   await deckService().deleteCard(cardId);
   revalidatePath(`/decks/${deckId}`);
 }
+
+export async function recordAnswerAction(cardId: string, correct: boolean): Promise<{ error?: string }> {
+  const result = await deckService().recordAnswer(cardId, correct);
+  return result.ok ? {} : { error: result.error };
+}
