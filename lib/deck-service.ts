@@ -1,5 +1,6 @@
 import type { Storage } from "./storage";
 import type { Card, Deck, Result } from "./types";
+import { nextBox, studyOrder } from "./leitner";
 import { validateCard, validateDeckName } from "./validation";
 
 export type DeckWithCards = Deck & { cards: Card[] };
@@ -32,6 +33,19 @@ export function createDeckService(storage: Storage) {
 
     async deleteCard(cardId: string): Promise<void> {
       await storage.deleteCard(cardId);
+    },
+
+    // The order is fixed when a session starts; answers change boxes for next time.
+    async getStudyQueue(deckId: string): Promise<Card[]> {
+      return studyOrder(await storage.listCards(deckId));
+    },
+
+    async recordAnswer(cardId: string, correct: boolean): Promise<Result<number>> {
+      const card = await storage.getCard(cardId);
+      if (!card) return { ok: false, error: "Card not found." };
+      const box = nextBox(card.box, correct);
+      await storage.updateCardBox(cardId, box);
+      return { ok: true, value: box };
     },
   };
 }
