@@ -33,6 +33,7 @@ export function createSupabaseStorage(): Storage {
       return check(await db.from("decks").select().eq("id", id).maybeSingle()) as Deck | null;
     },
     async deleteDeck(id) {
+      if (!UUID.test(id)) return;
       check(await db.from("decks").delete().eq("id", id));
     },
     async insertCard(deckId, front, back) {

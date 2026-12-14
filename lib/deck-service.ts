@@ -31,6 +31,11 @@ export function createDeckService(storage: Storage) {
       return { ok: true, value: await storage.insertCard(deckId, card.value.front, card.value.back) };
     },
 
+    // Cards go with the deck (in-memory: explicit; Supabase: on delete cascade).
+    async deleteDeck(deckId: string): Promise<void> {
+      await storage.deleteDeck(deckId);
+    },
+
     async deleteCard(cardId: string): Promise<void> {
       await storage.deleteCard(cardId);
     },

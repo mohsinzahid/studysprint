@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { deckService } from "@/lib/server";
 
 export type FormState = { error?: string };
@@ -33,4 +34,10 @@ export async function deleteCardAction(deckId: string, cardId: string): Promise<
 export async function recordAnswerAction(cardId: string, correct: boolean): Promise<{ error?: string }> {
   const result = await deckService().recordAnswer(cardId, correct);
   return result.ok ? {} : { error: result.error };
+}
+
+export async function deleteDeckAction(deckId: string): Promise<void> {
+  await deckService().deleteDeck(deckId);
+  revalidatePath("/");
+  redirect("/");
 }

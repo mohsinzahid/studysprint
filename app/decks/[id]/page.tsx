@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { deleteCardAction } from "@/app/actions";
 import { deckService } from "@/lib/server";
 import { AddCardForm } from "./add-card-form";
+import { DeleteDeck } from "./delete-deck";
 
 async function DeckDetail({ params }: { params: Promise<{ id: string }> }) {
   await connection();
@@ -39,6 +40,7 @@ async function DeckDetail({ params }: { params: Promise<{ id: string }> }) {
           ))}
         </ul>
       </section>
+      <DeleteDeck deckId={deck.id} cardCount={deck.cards.length} />
     </>
   );
 }

@@ -4,9 +4,9 @@
 
 **Blocked by:** 01 (Create a deck and see the deck list). Build last.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Deck service test is written first and passes, using the in-memory storage
-- [ ] A18: deleting a deck with 3 cards removes the deck and its 3 cards; other decks and their cards are unaffected
-- [ ] Cancelling the "Are you sure?" confirmation deletes nothing
-- [ ] Deleting relies on the `on delete cascade` foreign key in Supabase
+- [x] Deck service test is written first and passes, using the in-memory storage
+- [x] A18: deleting a deck with 3 cards removes the deck and its 3 cards; other decks and their cards are unaffected
+- [x] Cancelling the "Are you sure?" confirmation deletes nothing
+- [x] Deleting relies on the `on delete cascade` foreign key in Supabase
