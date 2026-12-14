@@ -16,10 +16,13 @@ async function Study({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <Link href={`/decks/${deck.id}`} className="text-sm text-gray-600 hover:underline">← {deck.name}</Link>
-      <h1 className="text-3xl font-bold">Study: {deck.name}</h1>
+      <Link href={`/decks/${deck.id}`} className="self-start text-sm font-bold text-accent hover:underline">← {deck.name}</Link>
+      <h1 className="text-2xl font-extrabold tracking-tight break-words">Study: {deck.name}</h1>
       {cards.length === 0
-        ? <p className="text-gray-500">This deck has no cards yet.</p>
+        ? <div className="flex flex-col items-start gap-3">
+              <p className="text-muted">This deck has no cards yet.</p>
+              <Link href={`/decks/${deck.id}`} className="btn-outline">Add cards</Link>
+            </div>
         : <StudySession cards={cards} />}
     </>
   );
@@ -27,8 +30,8 @@ async function Study({ params }: { params: Promise<{ id: string }> }) {
 
 export default function StudyPage({ params }: PageProps<"/decks/[id]/study">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-6 p-6">
-      <Suspense fallback={<p className="text-gray-500">Loading cards…</p>}>
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-6 px-5 py-8">
+      <Suspense fallback={<p className="text-muted">Loading cards…</p>}>
         <Study params={params} />
       </Suspense>
     </main>

@@ -13,15 +13,15 @@ export function NewDeckForm() {
 
   return (
     <form ref={formRef} action={action} className="flex flex-col gap-2">
-      <label htmlFor="name" className="text-sm font-medium">New deck</label>
-      <div className="flex gap-2">
-        <input id="name" name="name" placeholder="e.g. French verbs"
-          className="flex-1 rounded border px-3 py-2" />
-        <button disabled={pending} className="rounded bg-black px-4 py-2 text-white disabled:opacity-50">
+      <label htmlFor="name" className="field-label">New deck</label>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <input id="name" name="name" placeholder="e.g. French verbs" className="field flex-1"
+          aria-invalid={!!state.error} aria-describedby={state.error ? "name-error" : undefined} />
+        <button disabled={pending} className="btn-primary">
           {pending ? "Creating…" : "Create deck"}
         </button>
       </div>
-      {state.error && <p role="alert" className="text-sm text-red-600">{state.error}</p>}
+      {state.error && <p id="name-error" role="alert" className="text-sm font-bold text-danger">{state.error}</p>}
     </form>
   );
 }

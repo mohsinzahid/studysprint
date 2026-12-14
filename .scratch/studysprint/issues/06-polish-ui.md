@@ -4,11 +4,11 @@
 
 **Blocked by:** 04 (Study a deck with Leitner boxes).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Warm off-white background and one accent colour, set once as theme tokens
-- [ ] A distinctive, readable typeface (not the scaffold default)
-- [ ] Study card flips to show the answer; with reduced motion it swaps without animation
-- [ ] "Got it" / "Missed it" are large, clearly different buttons
-- [ ] Home, deck and study pages work at 375px wide and on desktop
-- [ ] `npm test`, `npm run lint` and `npm run build` still pass
+- [x] Warm off-white background and one accent colour, set once as theme tokens
+- [x] A distinctive, readable typeface (not the scaffold default)
+- [x] Study card flips to show the answer; with reduced motion it swaps without animation
+- [x] "Got it" / "Missed it" are large, clearly different buttons
+- [x] Home, deck and study pages work at 375px wide and on desktop
+- [x] `npm test`, `npm run lint` and `npm run build` still pass

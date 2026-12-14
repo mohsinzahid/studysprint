@@ -15,13 +15,19 @@ export function AddCardForm({ deckId }: { deckId: string }) {
   }, [state, pending]);
 
   return (
-    <form ref={formRef} action={action} className="flex flex-col gap-2">
-      <label htmlFor="front" className="text-sm font-medium">Front (question)</label>
-      <input id="front" name="front" className="rounded border px-3 py-2" />
-      <label htmlFor="back" className="text-sm font-medium">Back (answer)</label>
-      <input id="back" name="back" className="rounded border px-3 py-2" />
-      {state.error && <p role="alert" className="text-sm text-red-600">{state.error}</p>}
-      <button disabled={pending} className="self-start rounded bg-black px-4 py-2 text-white disabled:opacity-50">
+    <form ref={formRef} action={action}
+      className="flex flex-col gap-3 rounded-md border border-ink/10 bg-card/60 p-4">
+      <h2 className="text-lg font-bold">Add a card</h2>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="front" className="field-label">Front (question)</label>
+        <input id="front" name="front" className="field" />
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="back" className="field-label">Back (answer)</label>
+        <input id="back" name="back" className="field" />
+      </div>
+      {state.error && <p role="alert" className="text-sm font-bold text-danger">{state.error}</p>}
+      <button disabled={pending} className="btn-primary self-start">
         {pending ? "Saving…" : "Add card"}
       </button>
     </form>
