@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { deckService } from "@/lib/server";
@@ -10,7 +11,11 @@ async function DeckList() {
   return (
     <ul className="flex flex-col gap-2">
       {decks.map((deck) => (
-        <li key={deck.id} className="rounded border px-4 py-3">{deck.name}</li>
+        <li key={deck.id}>
+          <Link href={`/decks/${deck.id}`} className="block rounded border px-4 py-3 hover:bg-gray-50">
+            {deck.name}
+          </Link>
+        </li>
       ))}
     </ul>
   );

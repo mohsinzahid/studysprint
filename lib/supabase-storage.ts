@@ -12,6 +12,8 @@ function client(): SupabaseClient {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function check<T>(res: { data: T; error: { message: string } | null }): T {
   if (res.error) throw new Error(res.error.message);
   return res.data;
@@ -27,6 +29,7 @@ export function createSupabaseStorage(): Storage {
       return check(await db.from("decks").select().order("created_at")) as Deck[];
     },
     async getDeck(id) {
+      if (!UUID.test(id)) return null;
       return check(await db.from("decks").select().eq("id", id).maybeSingle()) as Deck | null;
     },
     async deleteDeck(id) {
@@ -41,6 +44,7 @@ export function createSupabaseStorage(): Storage {
       return check(res) as Card[];
     },
     async getCard(id) {
+      if (!UUID.test(id)) return null;
       return check(await db.from("cards").select().eq("id", id).maybeSingle()) as Card | null;
     },
     async updateCardBox(id, box) {

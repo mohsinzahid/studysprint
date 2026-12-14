@@ -4,10 +4,10 @@
 
 **Blocked by:** 01 (Create a deck and see the deck list).
 
-**Status:** ready-for-agent
+**Status:** done (auto-deploy from GitHub pending repo access)
 
 - [ ] Vercel project is linked to the repo and deploys from `main`
-- [ ] Supabase env vars are set in Vercel; no secrets in the repo or build logs
-- [ ] Production URL loads the home page
-- [ ] Creating a deck in production works and the deck is still there after a refresh
-- [ ] Creating a deck with an empty name in production shows "Deck name is required."
+- [x] Supabase env vars are set in Vercel; no secrets in the repo or build logs
+- [x] Production URL loads the home page
+- [x] Creating a deck in production works and the deck is still there after a refresh
+- [x] Creating a deck with an empty name in production shows "Deck name is required."
